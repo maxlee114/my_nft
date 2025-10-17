@@ -1,7 +1,6 @@
 module my_nft::nft {
-    use sui::object::{Self, UID};
-    use sui::tx_content::TxContext;
-    use sui::transfer
+
+    use std::string::String;
 
     public struct NFT has key, store {
         id: UID,
@@ -10,7 +9,12 @@ module my_nft::nft {
         url: String,
     }
 
-    public fun mint(name: String,description: String,url: String): NFT {
+    public fun mint(
+        name: String,
+        description: String,
+        url: String,
+        ctx: &mut TxContext
+    ): NFT {
         NFT {
             id: object::new(ctx),
             name,
@@ -19,7 +23,8 @@ module my_nft::nft {
         }
     }
 
-    public fun transfer_nft(nft: NFT,recipient: address) {
+    public fun transfer_nft(nft: NFT, recipient: address) {
         transfer::transfer(nft, recipient)
     }
 }
+
