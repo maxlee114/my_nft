@@ -23,8 +23,5 @@ module my_nft::nft {
         }
     }
 
-    public fun transfer_nft(nft: NFT, recipient: address) {
-        transfer::transfer(nft, recipient)
-    }
 }
 
